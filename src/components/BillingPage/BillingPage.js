@@ -493,6 +493,8 @@ function BillingPage() {
     name: form.name,
     email: form.email,
     phone: form.phone,
+    // State is always collected (mandatory), even without a delivery address.
+    state: form.state,
     ...(needsDeliveryAddress && {
       streetAddress: form.streetAddress,
       city: form.city,
@@ -582,7 +584,7 @@ function BillingPage() {
   // Autosave when devotee form is filled. Name from form or Participant 1 (name field is hidden).
   const isFormValidForPending = useCallback(() => {
     const devoteeName = form.name?.trim() || participants[0]?.name?.trim();
-    if (!devoteeName || !form.phone) {
+    if (!devoteeName || !form.phone || !form.state?.trim()) {
       return false;
     }
     if (needsDeliveryAddress && (
@@ -782,6 +784,13 @@ function BillingPage() {
       !String(form.pincode || "").trim()
     ))) {
       showToast(t("billing.errFillRequired"));
+      paymentStartedRef.current = false;
+      return;
+    }
+
+    // State is mandatory even when no delivery address is needed.
+    if (!form.state?.trim()) {
+      showToast(t("billing.errStateRequired"));
       paymentStartedRef.current = false;
       return;
     }
@@ -1981,6 +1990,16 @@ function BillingPage() {
             maxLength={10}
             pattern="\d{10}"
           />
+          {/* State is always mandatory; shown standalone when no delivery address is needed */}
+          {!needsDeliveryAddress && (
+            <input
+              name="state"
+              placeholder={t("billing.state")}
+              value={form.state}
+              onChange={handleChange}
+              required
+            />
+          )}
           {needsDeliveryAddress && <>
             {!prasadam && <p className="billing-tp-address-note">{t("billing.templePrasadamAddress")}</p>}
             {isLoggedInDevotee && <SavedAddresses book={addressBook} />}

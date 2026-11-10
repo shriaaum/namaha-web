@@ -127,6 +127,7 @@
     "couponInvalid": "Invalid or expired coupon code",
     "couponValidateFailed": "Failed to validate coupon. Please try again.",
     "errFillRequired": "Please fill Phone Number, Street Address, City, State and Pincode",
+    "errStateRequired": "Please enter your State.",
     "errPhone": "Please enter a valid 10-digit phone number.",
     "errPincode": "Please enter a valid 6-digit pincode.",
     "errEmail": "Please enter a valid email address.",
