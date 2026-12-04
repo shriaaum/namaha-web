@@ -990,6 +990,10 @@ function BillingPage() {
       name: form.name?.trim() || participants[0]?.name?.trim() || "",
       email: form.email || "",
       phone: form.phone,
+      // Keep this on the payment-confirmation request too. The server can
+      // create a completed booking from this request when no pending draft is
+      // available, and the CSV export reads State from devoteeDetails.state.
+      state: form.state?.trim() || "",
       ...(needsDeliveryAddress && { address: composedAddress }),
     },
     participants: participants.map((p) => ({
